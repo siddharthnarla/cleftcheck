@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cleftcheck"
+version = "0.1.0"
+description = "Score designed binders against an inter-protomer cleft of a symmetric multimer"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Siddharth Narla" }]
+keywords = [
+    "protein design", "binder", "alphafold", "rfdiffusion",
+    "structural biology", "epitope", "homotrimer",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = ["biopython>=1.79", "numpy>=1.21"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+cleftcheck = "cleftcheck.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cleftcheck*"]
